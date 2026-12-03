@@ -73,13 +73,12 @@ history.
 `ci/glowworm.lock.yml` pins `meta-foundries`, and `meta-foundries` pins the other layers in its own
 lockfiles. Move the pin with `kas lock --update ci/glowworm.yml`.
 
-For now `ci/glowworm.yml` also pins `meta-qcom`, `meta-qcom-distro` and `meta-qcom-arduino` itself, in an
-`overrides:` block, to get the UNO Q RTC fix ([docs/uno-q-clock.md](docs/uno-q-clock.md)) before
-`meta-foundries` does. It has to be there and not in `ci/glowworm.lock.yml`: kas lets the lockfile of an
-included file win over this repo's lockfile, so a pin in `glowworm.lock.yml` is ignored without a
-warning. Delete the block when `meta-foundries` pins `meta-qcom-arduino` at `4697cfa` or later. The image
-also keeps the Arduino kernel (`linux-arduino`) through `ci/linux-arduino.yml`, because `meta-qcom-arduino`
-now defaults the UNO Q to `linux-qcom-next`.
+`meta-foundries` pins `meta-qcom-arduino` at `4697cfa` or later since its `ci/uno-q.lock.yml` was bumped on 2026-11-12, so this repo
+no longer pins the Qualcomm layers itself (the UNO Q RTC fix, [docs/uno-q-clock.md](docs/uno-q-clock.md), came through that bump). If you
+need a layer ahead of `meta-foundries` again, put it in an `overrides:` block inside `ci/glowworm.yml`: kas lets the lockfile of an
+included file win over this repo's lockfile, so a pin in `ci/glowworm.lock.yml` is ignored without a warning. The image keeps
+the Arduino kernel (`linux-arduino`) through `ci/linux-arduino.yml`, because `meta-qcom-arduino` now defaults the UNO Q to
+`linux-qcom-next`.
 
 ### Reaching the board: `local.yml`
 
