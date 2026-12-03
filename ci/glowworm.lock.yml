@@ -3,4 +3,4 @@ header:
 overrides:
   repos:
     meta-foundries:
-      commit: 7bb8de382755a5b29c1cbdc8cde26fd58d1aac6c
+      commit: 438e1df2fb4b04b451ff1681e86ad69b38dd2d5d
